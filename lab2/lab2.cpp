@@ -116,6 +116,9 @@ vector<int> findAllIndexesLinear(const vector<int>& arr, int target) {
 }
 vector<int> findAllIndexesBinary(const vector<int>& arr, int target) {
     vector<int> indexes;
+    if (arr.empty()) {
+        return indexes;
+    }
     int left = 0;
     int right = arr.size() - 1;
     int first = -1;
@@ -159,6 +162,9 @@ int linearCountMore(const vector<int>& arr, int b) {
     return count;
 }
 int binaryCountLess(const vector<int>& arr, int a) {
+    if (arr.empty()) {
+        return 0;
+    }
     int left = 0;
     int right = arr.size();
     while (left < right) {
@@ -174,6 +180,9 @@ int binaryCountLess(const vector<int>& arr, int a) {
     return left;
 }
 int binaryCountMore(const vector<int>& arr, int b) {
+    if (arr.empty()) {
+        return 0;
+    }
     int left = 0;
     int right = arr.size();
 
@@ -200,6 +209,9 @@ int linearSearch(const std::vector<int>& arr, int target) {
     return -1; 
 }
 int binarySearch(const std::vector<int>& arr, int target) {
+    if (arr.empty()) {
+        return 0;
+    }
     int left = 0;
     int right = arr.size() - 1;
     while (left <= right) {
@@ -397,7 +409,7 @@ int main() {
                 case 5: {
                     arr = original;
                     auto t1 = chrono::steady_clock::now();
-                    quickSort(arr, 0, arr.size() - 1);
+                    quickSort(arr, 0, (int)arr.size() - 1);
                     auto t2 = chrono::steady_clock::now();
                     auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
                     cout << "Время быстрой сортировки: " << us << " мкс" << endl;
@@ -581,7 +593,7 @@ int main() {
             cout << "Время поиска: " << us1 << " мкс" << endl;
 
             vector<int> sorted = original;
-            quickSort(sorted, 0, sorted.size() - 1);
+            quickSort(sorted, 0, (int)sorted.size() - 1);
             auto t3 = chrono::steady_clock::now();
             int binaryIndex = binarySearch(sorted, target);
             auto t4 = chrono::steady_clock::now();
