@@ -210,7 +210,7 @@ int linearSearch(const std::vector<int>& arr, int target) {
 }
 int binarySearch(const std::vector<int>& arr, int target) {
     if (arr.empty()) {
-        return 0;
+        return -1;
     }
     int left = 0;
     int right = arr.size() - 1;
@@ -368,10 +368,10 @@ int main() {
                 printSortMenu();
                 cin >> sortChoice;
                 switch (sortChoice) {
-                case 0: 
+                case 0:
                     break;
                 case 1: {
-					arr = original;
+                    arr = original;
                     auto t1 = chrono::steady_clock::now();
                     bubbleSort(arr);
                     auto t2 = chrono::steady_clock::now();
@@ -427,7 +427,7 @@ int main() {
                 cout << "Сначала создайте массив!" << endl;
                 break;
             }
-            
+
             int maxminChoice;
             cout << "" << endl;
             do {
@@ -510,9 +510,9 @@ int main() {
             cout << "Среднее арифметическое минимума и максимума = " << average << endl;
             vector<int> indexes;
             auto t1 = chrono::steady_clock::now();
-			for (int i = 0; i < iterations; i++) {
+            for (int i = 0; i < iterations; i++) {
                 indexes = findAllIndexesLinear(original, average);
-			}
+            }
             auto t2 = chrono::steady_clock::now();
             auto totalTime1 = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
             double averageTime1 = (double)totalTime1 / iterations;
@@ -534,9 +534,9 @@ int main() {
             quickSort(sorted, 0, (int)sorted.size() - 1);
             vector<int> sortedIndexes;
             auto t3 = chrono::steady_clock::now();
-			for (int i = 0; i < iterations; i++) {
-				sortedIndexes = findAllIndexesBinary(sorted, average);
-			}
+            for (int i = 0; i < iterations; i++) {
+                sortedIndexes = findAllIndexesBinary(sorted, average);
+            }
             auto t4 = chrono::steady_clock::now();
             auto totalTime2 = chrono::duration_cast<chrono::microseconds>(t4 - t3).count();
             double averageTime2 = (double)totalTime2 / iterations;
@@ -560,36 +560,50 @@ int main() {
                 cout << "Сначала создайте массив!" << endl;
                 break;
             }
+
             int a, b;
+            const int iterations = 1000;
+
             cout << "Введите число a, меньше которого будут искаться элементы в массиве: ";
             cin >> a;
             cout << "Введите число b, больше которого будут искаться элементы в массиве: ";
             cin >> b;
 
+            int lessLinear;
+            int moreLinear;
             auto t1 = chrono::steady_clock::now();
-            int lessLinear = linearCountLess(original, a);
-            int moreLinear = linearCountMore(original, b);
+            for (int i = 0; i < iterations; i++) {
+                lessLinear = linearCountLess(original, a);
+                moreLinear = linearCountMore(original, b);
+            }
             auto t2 = chrono::steady_clock::now();
-            auto us1 = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+            auto totalTime1 = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+            double averageTime1 = (double)totalTime1 / iterations;
 
             cout << "Линейный подсчет в неотсортированном массиве:" << endl;
             cout << "Количество элементов меньше a: " << lessLinear << endl;
             cout << "Количество элементов больше b: " << moreLinear << endl;
-            cout << "Время подсчета: " << us1 << " мкс" << endl;
+            cout << "Среднее время подсчета: " << averageTime1 << " мкс" << endl;
+            cout << endl;
 
             vector<int> arr = original;
-            quickSort(arr, 0, arr.size() - 1);
-
+            quickSort(arr, 0, (int)arr.size() - 1);
+            int lessBinary;
+            int moreBinary;
             auto t3 = chrono::steady_clock::now();
-            int lessBinary = binaryCountLess(arr, a);
-            int greaterBinary = binaryCountMore(arr, b);
+            for (int i = 0; i < iterations; i++) {
+                lessBinary = binaryCountLess(arr, a);
+                moreBinary = binaryCountMore(arr, b);
+            }
             auto t4 = chrono::steady_clock::now();
-            auto us2 = chrono::duration_cast<chrono::microseconds>(t4 - t3).count();
+            auto totalTime2 = chrono::duration_cast<chrono::microseconds>(t4 - t3).count();
+            double averageTime2 = (double)totalTime2 / iterations;
 
             cout << "Бинарный подсчет в отсортированном массиве:" << endl;
             cout << "Количество элементов меньше a: " << lessBinary << endl;
-            cout << "Количество элементов больше b: " << greaterBinary << endl;
-            cout << "Время подсчета: " << us2 << " мкс" << endl;
+            cout << "Количество элементов больше b: " << moreBinary << endl;
+            cout << "Среднее время подсчета: " << averageTime2 << " мкс" << endl;
+            cout << endl;
             break;
         }
         case 7: {
@@ -598,17 +612,17 @@ int main() {
                 break;
             }
             int target;
-			int iterations = 1000;
+            int iterations = 1000;
             cout << "Введите элемент, который необходимо найти: ";
             cin >> target;
             int linearIndex;
             auto t1 = chrono::steady_clock::now();
-			for (int i = 0;i < iterations; i++) {
-				linearIndex = linearSearch(original, target);
-			}
+            for (int i = 0;i < iterations; i++) {
+                linearIndex = linearSearch(original, target);
+            }
             auto t2 = chrono::steady_clock::now();
             auto totalTime1 = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
-			double averageTime1 = (double)totalTime1 / iterations; 
+            double averageTime1 = (double)totalTime1 / iterations;
             cout << "Результат линейного поиска:" << endl;
 
             if (linearIndex == -1) {
@@ -623,9 +637,9 @@ int main() {
             quickSort(sorted, 0, (int)sorted.size() - 1);
             int binaryIndex;
             auto t3 = chrono::steady_clock::now();
-			for (int i = 0; i < iterations; i++) {
+            for (int i = 0; i < iterations; i++) {
                 binaryIndex = binarySearch(sorted, target);
-			}
+            }
             auto t4 = chrono::steady_clock::now();
             auto totalTime2 = chrono::duration_cast<chrono::microseconds>(t4 - t3).count();
             double averageTime2 = (double)totalTime2 / iterations;
