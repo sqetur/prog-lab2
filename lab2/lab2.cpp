@@ -2,8 +2,8 @@
 #include <vector>
 #include <random>
 #include <chrono>
+#include <cmath>
 using namespace std;
-
 void bubbleSort(vector<int>& arr) {
     int n = arr.size();
     bool swapped;
@@ -98,6 +98,99 @@ int linearSearchMIN(const vector<int>& arr) {
     }
     return minVal;
 }
+int averageMinMax(const vector<int>& arr) {
+    int minVal = linearSearchMIN(arr);
+    int maxVal = linearSearchMAX(arr);
+    int average = round((double(minVal) + maxVal) / 2);
+    return average;
+}
+
+vector<int> findAllIndexesLinear(const vector<int>& arr, int target) {
+    vector<int> indexes;
+    for (int i = 0; i < arr.size(); i++) {
+        if (arr[i] == target) {
+            indexes.push_back(i);
+        }
+    }
+    return indexes;
+}
+vector<int> findAllIndexesBinary(const vector<int>& arr, int target) {
+    vector<int> indexes;
+    int left = 0;
+    int right = arr.size() - 1;
+    int first = -1;
+    while (left <= right) {
+        int mid = left + (right - left) / 2;
+        if (arr[mid] >= target) {
+            if (arr[mid] == target) {
+                first = mid;
+            }
+            right = mid - 1;
+        }
+        else {
+            left = mid + 1;
+        }
+    }
+    if (first == -1) {
+        return indexes;
+    }
+    for (int i = first; i < arr.size() && arr[i] == target; i++) {
+        indexes.push_back(i);
+    }
+    return indexes;
+}
+
+int linearCountLess(const vector<int>& arr, int a) {
+    int count = 0;
+    for (int i = 0; i < arr.size(); i++) {
+        if (arr[i] < a) {
+            count++;
+        }
+    }
+    return count;
+}
+int linearCountMore(const vector<int>& arr, int b) {
+    int count = 0;
+    for (int i = 0; i < arr.size(); i++) {
+        if (arr[i] > b) {
+            count++;
+        }
+    }
+    return count;
+}
+int binaryCountLess(const vector<int>& arr, int a) {
+    int left = 0;
+    int right = arr.size();
+    while (left < right) {
+        int mid = left + (right - left) / 2;
+
+        if (arr[mid] < a) {
+            left = mid + 1;
+        }
+        else {
+            right = mid;
+        }
+    }
+    return left;
+}
+int binaryCountMore(const vector<int>& arr, int b) {
+    int left = 0;
+    int right = arr.size();
+
+    while (left < right) {
+        int mid = left + (right - left) / 2;
+
+        if (arr[mid] <= b) {
+            left = mid + 1;
+        }
+        else {
+            right = mid;
+        }
+    }
+
+    return arr.size() - left;
+}
+
 int linearSearch(const std::vector<int>& arr, int target) {
     for (int i = 0; i < arr.size(); ++i) {
         if (arr[i] == target) {
@@ -125,6 +218,21 @@ int binarySearch(const std::vector<int>& arr, int target) {
     return -1;
 }
 
+void swapElements(vector<int>& arr, int index1, int index2) {
+    int temp = arr[index1];
+    arr[index1] = arr[index2];
+    arr[index2] = temp;
+}
+
+int isSorted(const vector<int>& arr) {
+    for (int i = 1; i < arr.size(); i++) {
+        if (arr[i] < arr[i - 1]) {
+            return i ;
+        }
+    }
+    return -1;
+}
+
 void printArray(const vector<int>& arr) {
     for (int num : arr) {
         cout << num << " ";
@@ -138,9 +246,10 @@ void printMainMenu() {
 	cout << "3. Сортировки" << endl;
 	cout << "4. Поиск минимума / максимума." << endl;
 	cout << "5. Среднее мин / макс." << endl;
-	cout << "6. Подсчет элементов меньше а/ меньше б" << endl;
+	cout << "6. Подсчет элементов меньше a / больше b" << endl;
 	cout << "7. Бинарный / линейный поиск" << endl;
-	cout << "8. Индивидуальное задание" << endl;
+	cout << "8. Обмен элементов" << endl;
+	cout << "9. Индивидуальное задание: отсортирован ли массив (26 пункт)" << endl;
 	cout << "0. Выход." << endl;
 }
 void printSortMenu() {
@@ -190,8 +299,7 @@ vector <int> createUsersArray(int size) {
 int main() {
     vector<int> arr;
     vector<int> original;
-    
-    bool isCreated = false;
+    const int N = 100;
     setlocale(0, "");
     int menuChoose;
     do {
@@ -199,7 +307,7 @@ int main() {
         cin >> menuChoose;
         switch (menuChoose) {
         case 0:
-            cout << "Завершение программы.." << endl;  
+            cout << "Завершение программы.." << endl;
             break;
         case 1: {
             cout << "1.Создать массив самим." << endl;
@@ -208,110 +316,128 @@ int main() {
             int sel;
             cin >> sel;
             switch (sel) {
-			    case 0:
-				    break;
-                case 1: {
-                    int size;
-                    cout << "Введите колво эллементов массива." << endl;
-                    cin >> size;
-                    arr = createUsersArray(size);
-                    original = arr;
-                    cout << "Массив создан." << endl;
-                    break;
-                }
-                case 2: {
-                    arr = createRandomArray(100, -99, 99);
-				    original = arr;
-                    cout << "Массив создан." << endl;
-                    break;
-                }
-                default:
-                    break;
+            case 0:
+                break;
+            case 1: {
+                int size;
+                cout << "Введите колво эллементов массива." << endl;
+                cin >> size;
+                arr = createUsersArray(size);
+                original = arr;
+                cout << "Массив создан." << endl;
+                break;
+            }
+            case 2: {
+                arr = createRandomArray(N, -99, 99);
+                original = arr;
+                cout << "Массив создан." << endl;
+                break;
+            }
+            default:
+                break;
             }
             break;
         }
-        case 2:
-            printArray(arr);
+        case 2: {
+            if (original.empty()) {
+                cout << "Сначала создайте массив!" << endl;
+                break;
+            }
+            printArray(original);
             break;
+        }
         case 3: {
+            if (original.empty()) {
+                cout << "Сначала создайте массив!" << endl;
+                break;
+            }
             int sortChoice;
             do {
                 printSortMenu();
                 cin >> sortChoice;
                 switch (sortChoice) {
-                    case 0: // выход в меню
-                        break; 
-                    case 1: {
-                        auto t1 = chrono::steady_clock::now();
-                        bubbleSort(arr);
-                        auto t2 = chrono::steady_clock::now();
-                        auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
-                        cout << "Время сортировки пузырьком: " << us << " мкс" << endl;
-                        break;
-                    }
-                    case 2: {
-                        auto t1 = chrono::steady_clock::now();
-                        insertionSort(arr);
-                        auto t2 = chrono::steady_clock::now();
-                        auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
-                        cout << "Время сортировки вставками: " << us << " мкс" << endl;
-                        break;
-                    }
-                    case 3: {
-                        auto t1 = chrono::steady_clock::now();
-                        selectionSort(arr);
-                        auto t2 = chrono::steady_clock::now();
-                        auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
-                        cout << "Время сортировки выбором: " << us << " мкс" << endl;
-                        break;
-                    }
-                    case 4: {
-                        auto t1 = chrono::steady_clock::now();
-                        gnomeSort(arr);
-                        auto t2 = chrono::steady_clock::now();
-                        auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
-                        cout << "Время гномьей сортировки: " << us << " мкс" << endl;
-                        break;
-                    }
-                    case 5: {
-                        auto t1 = chrono::steady_clock::now();
-                        quickSort(arr, 0, arr.size() - 1);
-                        auto t2 = chrono::steady_clock::now();
-                        auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
-                        cout << "Время быстрой сортировки: " << us << " мкс" << endl;
-                        break;
-                    }
-                    default:
-                        cout << "Неверный выбор!" << endl;
-                        break;
+                case 0: 
+                    break;
+                case 1: {
+					arr = original;
+                    auto t1 = chrono::steady_clock::now();
+                    bubbleSort(arr);
+                    auto t2 = chrono::steady_clock::now();
+                    auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+                    cout << "Время сортировки пузырьком: " << us << " мкс" << endl;
+                    break;
+                }
+                case 2: {
+                    arr = original;
+                    auto t1 = chrono::steady_clock::now();
+                    insertionSort(arr);
+                    auto t2 = chrono::steady_clock::now();
+                    auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+                    cout << "Время сортировки вставками: " << us << " мкс" << endl;
+                    break;
+                }
+                case 3: {
+                    arr = original;
+                    auto t1 = chrono::steady_clock::now();
+                    selectionSort(arr);
+                    auto t2 = chrono::steady_clock::now();
+                    auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+                    cout << "Время сортировки выбором: " << us << " мкс" << endl;
+                    break;
+                }
+                case 4: {
+                    arr = original;
+                    auto t1 = chrono::steady_clock::now();
+                    gnomeSort(arr);
+                    auto t2 = chrono::steady_clock::now();
+                    auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+                    cout << "Время гномьей сортировки: " << us << " мкс" << endl;
+                    break;
+                }
+                case 5: {
+                    arr = original;
+                    auto t1 = chrono::steady_clock::now();
+                    quickSort(arr, 0, arr.size() - 1);
+                    auto t2 = chrono::steady_clock::now();
+                    auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+                    cout << "Время быстрой сортировки: " << us << " мкс" << endl;
+                    break;
+                }
+                default:
+                    cout << "Неверный выбор!" << endl;
+                    break;
                 }
             } while (sortChoice != 0);
             break;
         }
         case 4: {
+            if (original.empty()) {
+                cout << "Сначала создайте массив!" << endl;
+                break;
+            }
             int maxminChoice;
-			cout << "" << endl;
+            cout << "" << endl;
             do {
                 printMaxMinMenu();
-			    cin >> maxminChoice;
+                cin >> maxminChoice;
                 switch (maxminChoice) {
-				case 0: 
-					break;
+                case 0:
+                    break;
                 case 1: {
                     auto t1 = chrono::steady_clock::now();
-                    linearSearchMIN(original);
+                    int min = linearSearchMIN(original);
                     auto t2 = chrono::steady_clock::now();
                     auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
                     cout << "Время поиска минимального значения: " << us << " мкс" << endl;
-                    cout << "Минимальное значение = " << linearSearchMIN(original) << endl;
+                    cout << "Минимальное значение = " << min << endl;
                     break;
                 }
                 case 2: {
                     int min;
                     arr = original;
-                    bubbleSort(arr);    
+                    bubbleSort(arr);
                     auto t1 = chrono::steady_clock::now();
-					min = arr[0];
+                    min = arr[0];
                     auto t2 = chrono::steady_clock::now();
                     auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
                     cout << "Время поиска минимального значения: " << us << " мкс" << endl;
@@ -320,20 +446,19 @@ int main() {
                 }
                 case 3: {
                     auto t1 = chrono::steady_clock::now();
-                    linearSearchMAX(original);
+                    int max = linearSearchMAX(original);
                     auto t2 = chrono::steady_clock::now();
                     auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
                     cout << "Время поиска максимального значения: " << us << " мкс" << endl;
-                    cout << "Максимальное значение = " << linearSearchMAX(original) << endl;
+                    cout << "Максимальное значение = " << max << endl;
                     break;
                 }
                 case 4: {
                     int max;
-                    auto t1 = chrono::steady_clock::now();
                     arr = original;
                     bubbleSort(arr);
+                    auto t1 = chrono::steady_clock::now();
                     max = arr[arr.size() - 1];
-
                     auto t2 = chrono::steady_clock::now();
                     auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
                     cout << "Время поиска максимального значения: " << us << " мкс" << endl;
@@ -341,12 +466,189 @@ int main() {
                     break;
                 }
                 default:
-					cout << "Неверная команда" << endl;
+                    cout << "Неверная команда" << endl;
                     break;
                 }
             } while (maxminChoice != 0);
             break;
-        }   
+        }
+        case 5: {
+            if (original.empty()) {
+                cout << "Сначала создайте массив!" << endl;
+                break;
+            }
+            int average = averageMinMax(original);
+            cout << "Среднее арифметическое минимума и максимума = " << average << endl;
+
+
+            auto t1 = chrono::steady_clock::now();
+            vector<int> indexes = findAllIndexesLinear(original, average);
+            auto t2 = chrono::steady_clock::now();
+            auto us1 = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+            cout << "Поиск в неотсортированном массиве:" << endl;
+            if (indexes.empty()) {
+                cout << "Совпадений не найдено." << endl;
+            }
+            else {
+                cout << "Индексы: ";
+                for (int i : indexes) {
+                    cout << i << " ";
+                }
+                cout << endl;
+                cout << "Количество совпадений: " << indexes.size() << endl;
+            }
+            cout << "Время поиска: " << us1 << " мкс" << endl;
+
+            vector<int> sorted = original;
+            quickSort(sorted, 0, sorted.size() - 1);
+            auto t3 = chrono::steady_clock::now();
+            vector<int> sortedIndexes = findAllIndexesBinary(sorted, average);
+            auto t4 = chrono::steady_clock::now();
+            auto us2 = chrono::duration_cast<chrono::microseconds>(t4 - t3).count();
+            cout << "Поиск в отсортированном массиве:" << endl;
+            if (sortedIndexes.empty()) {
+                cout << "Совпадений не найдено." << endl;
+            }
+            else {
+                cout << "Индексы: ";
+                for (int i : sortedIndexes) {
+                    cout << i << " ";
+                }
+                cout << endl;
+                cout << "Количество совпадений: " << sortedIndexes.size() << endl;
+            }
+            cout << "Время поиска: " << us2 << " мкс" << endl;
+            break;
+        }
+        case 6: {
+            if (original.empty()) {
+                cout << "Сначала создайте массив!" << endl;
+                break;
+            }
+            int a, b;
+            cout << "Введите число a, меньше которого будут искаться элементы в массиве: ";
+            cin >> a;
+            cout << "Введите число b, больше которого будут искаться элементы в массиве: ";
+            cin >> b;
+
+            auto t1 = chrono::steady_clock::now();
+            int lessLinear = linearCountLess(original, a);
+            int moreLinear = linearCountMore(original, b);
+            auto t2 = chrono::steady_clock::now();
+            auto us1 = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+
+            cout << "Линейный подсчет в неотсортированном массиве:" << endl;
+            cout << "Количество элементов меньше a: " << lessLinear << endl;
+            cout << "Количество элементов больше b: " << moreLinear << endl;
+            cout << "Время подсчета: " << us1 << " мкс" << endl;
+
+            vector<int> arr = original;
+            quickSort(arr, 0, arr.size() - 1);
+
+            auto t3 = chrono::steady_clock::now();
+            int lessBinary = binaryCountLess(arr, a);
+            int greaterBinary = binaryCountMore(arr, b);
+            auto t4 = chrono::steady_clock::now();
+            auto us2 = chrono::duration_cast<chrono::microseconds>(t4 - t3).count();
+
+            cout << "Бинарный подсчет в отсортированном массиве:" << endl;
+            cout << "Количество элементов меньше a: " << lessBinary << endl;
+            cout << "Количество элементов больше b: " << greaterBinary << endl;
+            cout << "Время подсчета: " << us2 << " мкс" << endl;
+            break;
+        }
+        case 7: {
+            if (original.empty()) {
+                cout << "Сначала создайте массив!" << endl;
+                break;
+            }
+            int target;
+            cout << "Введите элемент, который необходимо найти: ";
+            cin >> target;
+
+            auto t1 = chrono::steady_clock::now();
+            int linearIndex = linearSearch(original, target);
+            auto t2 = chrono::steady_clock::now();
+            auto us1 = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+            cout << "Результат линейного поиска:" << endl;
+
+            if (linearIndex == -1) {
+                cout << "Элемент не найден." << endl;
+            }
+            else {
+                cout << "Элемент найден. Индекс: " << linearIndex << endl;
+            }
+            cout << "Время поиска: " << us1 << " мкс" << endl;
+
+            vector<int> sorted = original;
+            quickSort(sorted, 0, sorted.size() - 1);
+            auto t3 = chrono::steady_clock::now();
+            int binaryIndex = binarySearch(sorted, target);
+            auto t4 = chrono::steady_clock::now();
+            auto us2 = chrono::duration_cast<chrono::microseconds>(t4 - t3).count();
+            cout << "Результат бинарного поиска в отсортированном массиве:" << endl;
+            if (binaryIndex == -1) {
+                cout << "Элемент не найден." << endl;
+            }
+            else {
+                cout << "Элемент найден. Индекс: " << binaryIndex << endl;
+            }
+            cout << "Время поиска: " << us2 << " мкс" << endl;
+            break;
+        }
+        case 8: {
+            if (original.empty()) {
+                cout << "Сначала создайте массив!" << endl;
+                break;
+            }
+            int index1, index2;
+            cout << "Введите индексы элементов для обмена (от 0 до " << original.size() - 1 << "):" << endl;
+            cout << "Первый индекс: ";
+            cin >> index1;
+            cout << "Второй индекс: ";
+            cin >> index2;
+
+            if (index1 < 0 || index2 < 0 || index1 >= original.size() || index2 >= original.size()) {
+                cout << "Ошибка! Введены некорректные индексы." << endl;
+                break;
+            }
+            arr = original;
+            const int iterations = 100001;
+            auto t1 = chrono::steady_clock::now();
+            for (int i = 0; i < iterations; i++) {
+                swapElements(arr, index1, index2);
+            }
+            auto t2 = chrono::steady_clock::now();
+            auto totalTime = chrono::duration_cast<chrono::nanoseconds>(t2 - t1).count();
+            double averageTime = (double)totalTime / iterations;
+            cout << "Время одного обмена: " << averageTime << " нс" << endl;
+            original = arr;
+            break;
+        }
+        case 9: {
+            if (original.empty()) {
+                cout << "Сначала создайте массив!" << endl;
+                break;
+            }
+            cout << "Исходный массив:" << endl;
+            printArray(original);
+
+            auto t1 = chrono::steady_clock::now();
+            int violationIndex = isSorted(original);
+            auto t2 = chrono::steady_clock::now();
+            auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+            if (violationIndex == -1) {
+                cout << "Массив отсортирован по возрастанию." << endl;
+            }
+            else {
+                cout << "Массив не отсортирован." << endl;
+                cout << "Порядок нарушается на индексе: " << violationIndex << endl;
+                cout << "Предыдущий элемент: " << original[violationIndex - 1] << endl;
+                cout << "Текущий элемент: " << original[violationIndex] << endl;
+            }
+            cout << "Время выполнения алгоритма: " << us << " мкс" << endl;
+            break;
+        }
         default:
             cout << "Неверная команда" << endl;
             break;
