@@ -427,20 +427,26 @@ int main() {
                 cout << "Сначала создайте массив!" << endl;
                 break;
             }
+            
             int maxminChoice;
             cout << "" << endl;
             do {
+                const int iterations = 1000;
                 printMaxMinMenu();
                 cin >> maxminChoice;
                 switch (maxminChoice) {
                 case 0:
                     break;
                 case 1: {
+                    int min;
                     auto t1 = chrono::steady_clock::now();
-                    int min = linearSearchMIN(original);
+                    for (int i = 0; i < iterations; i++) {
+                        min = linearSearchMIN(original);
+                    }
                     auto t2 = chrono::steady_clock::now();
-                    auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
-                    cout << "Время поиска минимального значения: " << us << " мкс" << endl;
+                    auto totalTime = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+                    double averageTime = (double)totalTime / iterations;
+                    cout << "Время поиска минимального значения: " << averageTime << " мкс" << endl;
                     cout << "Минимальное значение = " << min << endl;
                     break;
                 }
@@ -449,19 +455,26 @@ int main() {
                     arr = original;
                     bubbleSort(arr);
                     auto t1 = chrono::steady_clock::now();
-                    min = arr[0];
+                    for (int i = 0; i < iterations; i++) {
+                        min = arr[0];
+                    }
                     auto t2 = chrono::steady_clock::now();
-                    auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
-                    cout << "Время поиска минимального значения: " << us << " мкс" << endl;
+                    auto totalTime = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+                    double averageTime = (double)totalTime / iterations;
+                    cout << "Время поиска минимального значения: " << averageTime << " мкс" << endl;
                     cout << "Минимальное значение = " << min << endl;
                     break;
                 }
                 case 3: {
+                    int max;
                     auto t1 = chrono::steady_clock::now();
-                    int max = linearSearchMAX(original);
+                    for (int i = 0; i < iterations; i++) {
+                        max = linearSearchMAX(original);
+                    }
                     auto t2 = chrono::steady_clock::now();
-                    auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
-                    cout << "Время поиска максимального значения: " << us << " мкс" << endl;
+                    auto totalTime = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+                    double averageTime = (double)totalTime / iterations;
+                    cout << "Время поиска максимального значения: " << averageTime << " мкс" << endl;
                     cout << "Максимальное значение = " << max << endl;
                     break;
                 }
@@ -470,10 +483,13 @@ int main() {
                     arr = original;
                     bubbleSort(arr);
                     auto t1 = chrono::steady_clock::now();
-                    max = arr[arr.size() - 1];
+                    for (int i = 0; i < iterations;i++) {
+                        max = arr[arr.size() - 1];
+                    }
                     auto t2 = chrono::steady_clock::now();
-                    auto us = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
-                    cout << "Время поиска максимального значения: " << us << " мкс" << endl;
+                    auto totalTime = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+                    double averageTime = (double)totalTime / iterations;
+                    cout << "Время поиска максимального значения: " << averageTime << " мкс" << endl;
                     cout << "Максимальное значение = " << max << endl;
                     break;
                 }
@@ -489,14 +505,17 @@ int main() {
                 cout << "Сначала создайте массив!" << endl;
                 break;
             }
+            int iterations = 1000;
             int average = averageMinMax(original);
             cout << "Среднее арифметическое минимума и максимума = " << average << endl;
-
-
+            vector<int> indexes;
             auto t1 = chrono::steady_clock::now();
-            vector<int> indexes = findAllIndexesLinear(original, average);
+			for (int i = 0; i < iterations; i++) {
+                indexes = findAllIndexesLinear(original, average);
+			}
             auto t2 = chrono::steady_clock::now();
-            auto us1 = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+            auto totalTime1 = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+            double averageTime1 = (double)totalTime1 / iterations;
             cout << "Поиск в неотсортированном массиве:" << endl;
             if (indexes.empty()) {
                 cout << "Совпадений не найдено." << endl;
@@ -509,14 +528,18 @@ int main() {
                 cout << endl;
                 cout << "Количество совпадений: " << indexes.size() << endl;
             }
-            cout << "Время поиска: " << us1 << " мкс" << endl;
+            cout << "Время поиска: " << averageTime1 << " мкс" << endl;
 
             vector<int> sorted = original;
-            quickSort(sorted, 0, sorted.size() - 1);
+            quickSort(sorted, 0, (int)sorted.size() - 1);
+            vector<int> sortedIndexes;
             auto t3 = chrono::steady_clock::now();
-            vector<int> sortedIndexes = findAllIndexesBinary(sorted, average);
+			for (int i = 0; i < iterations; i++) {
+				sortedIndexes = findAllIndexesBinary(sorted, average);
+			}
             auto t4 = chrono::steady_clock::now();
-            auto us2 = chrono::duration_cast<chrono::microseconds>(t4 - t3).count();
+            auto totalTime2 = chrono::duration_cast<chrono::microseconds>(t4 - t3).count();
+            double averageTime2 = (double)totalTime2 / iterations;
             cout << "Поиск в отсортированном массиве:" << endl;
             if (sortedIndexes.empty()) {
                 cout << "Совпадений не найдено." << endl;
@@ -529,7 +552,7 @@ int main() {
                 cout << endl;
                 cout << "Количество совпадений: " << sortedIndexes.size() << endl;
             }
-            cout << "Время поиска: " << us2 << " мкс" << endl;
+            cout << "Время поиска: " << averageTime2 << " мкс" << endl;
             break;
         }
         case 6: {
@@ -575,13 +598,17 @@ int main() {
                 break;
             }
             int target;
+			int iterations = 1000;
             cout << "Введите элемент, который необходимо найти: ";
             cin >> target;
-
+            int linearIndex;
             auto t1 = chrono::steady_clock::now();
-            int linearIndex = linearSearch(original, target);
+			for (int i = 0;i < iterations; i++) {
+				linearIndex = linearSearch(original, target);
+			}
             auto t2 = chrono::steady_clock::now();
-            auto us1 = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+            auto totalTime1 = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
+			double averageTime1 = (double)totalTime1 / iterations; 
             cout << "Результат линейного поиска:" << endl;
 
             if (linearIndex == -1) {
@@ -590,14 +617,18 @@ int main() {
             else {
                 cout << "Элемент найден. Индекс: " << linearIndex << endl;
             }
-            cout << "Время поиска: " << us1 << " мкс" << endl;
+            cout << "Время поиска: " << averageTime1 << " мкс" << endl;
 
             vector<int> sorted = original;
             quickSort(sorted, 0, (int)sorted.size() - 1);
+            int binaryIndex;
             auto t3 = chrono::steady_clock::now();
-            int binaryIndex = binarySearch(sorted, target);
+			for (int i = 0; i < iterations; i++) {
+                binaryIndex = binarySearch(sorted, target);
+			}
             auto t4 = chrono::steady_clock::now();
-            auto us2 = chrono::duration_cast<chrono::microseconds>(t4 - t3).count();
+            auto totalTime2 = chrono::duration_cast<chrono::microseconds>(t4 - t3).count();
+            double averageTime2 = (double)totalTime2 / iterations;
             cout << "Результат бинарного поиска в отсортированном массиве:" << endl;
             if (binaryIndex == -1) {
                 cout << "Элемент не найден." << endl;
@@ -605,7 +636,7 @@ int main() {
             else {
                 cout << "Элемент найден. Индекс: " << binaryIndex << endl;
             }
-            cout << "Время поиска: " << us2 << " мкс" << endl;
+            cout << "Время поиска: " << averageTime2 << " мкс" << endl;
             break;
         }
         case 8: {
@@ -631,9 +662,9 @@ int main() {
                 swapElements(arr, index1, index2);
             }
             auto t2 = chrono::steady_clock::now();
-            auto totalTime = chrono::duration_cast<chrono::nanoseconds>(t2 - t1).count();
+            auto totalTime = chrono::duration_cast<chrono::microseconds>(t2 - t1).count();
             double averageTime = (double)totalTime / iterations;
-            cout << "Время одного обмена: " << averageTime << " нс" << endl;
+            cout << "Время одного обмена: " << averageTime << " мкс" << endl;
             original = arr;
             break;
         }
